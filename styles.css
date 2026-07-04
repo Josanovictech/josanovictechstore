@@ -399,3 +399,27 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
   float:right;
   font-size:20px;
 }
+  
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{background:linear-gradient(135deg,#08131f,#102b45);color:#fff;min-height:100vh}
+.topbar{display:flex;justify-content:center;align-items:center;padding:20px;background:#06101c;border-bottom:2px solid #f5b400}
+.topbar h1{color:#f5b400}
+#loginBox,.welcome{max-width:500px;margin:30px auto;background:#13263d;padding:25px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.4);text-align:center}
+input{width:100%;padding:12px;margin:10px 0;border:none;border-radius:8px}
+button{width:100%;padding:12px;background:#f5b400;color:#111;font-weight:bold;border:none;border-radius:8px;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.03)}
+.grid{max-width:1200px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:20px}
+.service-card{background:#17324f;padding:25px;border-radius:15px;text-align:center;font-size:18px;font-weight:bold;cursor:pointer;transition:.3s;border:1px solid rgba(255,255,255,.08)}
+.service-card:hover{background:#f5b400;color:#111;transform:translateY(-8px)}
+.floating{position:fixed;right:15px;bottom:15px;display:flex;flex-direction:column;gap:10px}
+.floating a{text-decoration:none;background:#25D366;color:#fff;padding:12px 15px;border-radius:30px;font-weight:bold}
+.floating a:nth-child(2){background:#229ED9}
+.floating a:nth-child(3){background:#ff0000}
+.small{margin-top:15px;font-size:.9rem}
+@media(max-width:768px){
+.topbar h1{font-size:22px}
+.grid{grid-template-columns:1fr;padding:10px}
+#loginBox,.welcome{margin:15px}
+button{font-size:16px}
+}
+
