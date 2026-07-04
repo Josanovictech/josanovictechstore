@@ -1,1 +1,526 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support</title><link rel="stylesheet" href="support.css"></head><body><div class="topbar"><h1>JosanovicTech Support Center</h1></div><div id="loginBox"><h2>Connexion Client</h2><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Mot de passe"><button id="loginBtn">Se connecter</button></div><div id="dashboard" style="display:none"><h2 id="welcomeText">Bienvenue chez JosanovicTech !</h2><p>De quoi pouvons-nous vous être utiles aujourd'hui ?</p><div class="grid"><div class="service-card" data-service="Mot de passe WiFi gratuit">📶 Mot de passe WiFi gratuit</div><div class="service-card" data-service="Service gratuit">🎁 Service gratuit</div><div class="service-card" data-service="Réduction de prix">💰 Réduction de prix</div><div class="service-card" data-service="Guide PDF">📘 Guide PDF</div><div class="service-card" data-service="Mes téléchargements">📂 Mes téléchargements</div><div class="service-card" data-service="Services MDM">🔓 Services MDM</div><div class="service-card" data-service="Logiciels GSM">💻 Logiciels GSM</div><div class="service-card" data-service="Maintenance informatique">🛠 Maintenance</div><div class="service-card" data-service="Accessoires PC">🖥 Accessoires PC</div><div class="service-card" data-service="Support technique">📱 Support technique</div><div class="service-card" data-service="Suivi commande">📦 Suivi commande</div><div class="service-card" data-service="Programme VIP">⭐ Programme VIP</div></div></div><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="support.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JosanovicTech | Centre d'assistance</title>
+
+    <link rel="stylesheet" href="support.css">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ===========================
+            HEADER
+    ============================ -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <!-- Remplace par ton logo -->
+            <img src="images/logo.png" alt="JosanovicTech">
+
+            <div>
+
+                <h1>JosanovicTech</h1>
+
+                <p>Client Support Center</p>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ===========================
+            LOGIN
+    ============================ -->
+
+    <section id="loginBox" class="login-box">
+
+        <h2>
+
+            <i class="fa-solid fa-user-lock"></i>
+
+            Connexion Client
+
+        </h2>
+
+        <p>
+
+            Connectez-vous avec votre adresse e-mail et votre mot de passe.
+
+        </p>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Votre adresse e-mail">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Votre mot de passe">
+
+        <button id="loginBtn">
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Se connecter
+
+        </button>
+
+        <br><br>
+
+        <a href="client/register.html">
+
+            Créer un compte
+
+        </a>
+
+    </section>
+
+
+
+    <!-- ===========================
+            DASHBOARD
+    ============================ -->
+
+    <section
+        id="dashboard"
+        style="display:none;">
+
+        <!-- Message -->
+
+        <div class="welcome">
+
+            <h2 id="welcomeText">
+
+                Bienvenue chez JosanovicTech
+
+            </h2>
+
+            <p>
+
+                De quoi pouvons-nous vous être utile aujourd'hui ?
+
+            </p>
+
+        </div>
+
+
+
+        <!-- Déconnexion -->
+
+        <div class="logout-box">
+
+            <button id="logoutBtn">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                Déconnexion
+
+            </button>
+
+        </div>
+
+
+
+        <!-- Début des cartes -->
+
+        <div class="grid">
+  <!-- ===========================
+        SERVICES
+=========================== -->
+
+<div class="service-card" data-service="Mot de passe WiFi gratuit">
+
+    <i class="fa-solid fa-wifi"></i>
+
+    <h3>Mot de passe WiFi gratuit</h3>
+
+    <p>Vérifiez si une offre WiFi gratuite est disponible.</p>
+
+</div>
+
+<div class="service-card" data-service="Service gratuit">
+
+    <i class="fa-solid fa-gift"></i>
+
+    <h3>Service gratuit</h3>
+
+    <p>Profitez de nos offres gratuites réservées aux clients.</p>
+
+</div>
+
+<div class="service-card" data-service="Réduction de prix">
+
+    <i class="fa-solid fa-tags"></i>
+
+    <h3>Réduction de prix</h3>
+
+    <p>Demander une remise spéciale sur votre prochaine commande.</p>
+
+</div>
+
+<div class="service-card" data-service="Guide PDF Premium">
+
+    <i class="fa-solid fa-book"></i>
+
+    <h3>Guide PDF Premium</h3>
+
+    <p>Accéder à nos guides informatiques professionnels.</p>
+
+</div>
+
+<div class="service-card" data-service="Mes téléchargements">
+
+    <i class="fa-solid fa-download"></i>
+
+    <h3>Mes téléchargements</h3>
+
+    <p>Retrouvez tous vos fichiers achetés.</p>
+
+</div>
+
+<div class="service-card" data-service="Services MDM">
+
+    <i class="fa-solid fa-mobile-screen"></i>
+
+    <h3>Services MDM</h3>
+
+    <p>Consulter nos solutions et services MDM.</p>
+
+</div>
+
+<div class="service-card" data-service="Logiciels GSM">
+
+    <i class="fa-solid fa-laptop-code"></i>
+
+    <h3>Logiciels GSM</h3>
+
+    <p>Découvrir les logiciels disponibles.</p>
+
+</div>
+
+<div class="service-card" data-service="Maintenance informatique">
+
+    <i class="fa-solid fa-screwdriver-wrench"></i>
+
+    <h3>Maintenance informatique</h3>
+
+    <p>Demander une assistance technique.</p>
+
+</div>
+
+<div class="service-card" data-service="Accessoires PC">
+
+    <i class="fa-solid fa-desktop"></i>
+
+    <h3>Accessoires PC</h3>
+
+    <p>Voir les accessoires disponibles.</p>
+
+</div>
+
+<div class="service-card" data-service="Support technique">
+
+    <i class="fa-solid fa-headset"></i>
+
+    <h3>Support technique</h3>
+
+    <p>Contacter directement un technicien.</p>
+
+</div>
+
+<div class="service-card" data-service="Suivi de commande">
+
+    <i class="fa-solid fa-box"></i>
+
+    <h3>Suivi de commande</h3>
+
+    <p>Obtenir des informations sur votre commande.</p>
+
+</div>
+
+<div class="service-card" data-service="Programme VIP">
+
+    <i class="fa-solid fa-crown"></i>
+
+    <h3>Programme VIP</h3>
+
+    <p>Découvrir les avantages réservés aux clients VIP.</p>
+
+</div>
+
+<div class="service-card" data-service="Téléchargement de fichiers">
+
+    <i class="fa-solid fa-folder-open"></i>
+
+    <h3>Téléchargement de fichiers</h3>
+
+    <p>Accéder à vos fichiers après achat.</p>
+
+</div>
+
+<div class="service-card" data-service="Promotions du mois">
+
+    <i class="fa-solid fa-fire"></i>
+
+    <h3>Promotions du mois</h3>
+
+    <p>Découvrir toutes nos promotions en cours.</p>
+
+</div>
+
+<div class="service-card" data-service="Jeu Cadeau">
+
+    <i class="fa-solid fa-trophy"></i>
+
+    <h3>Jeu Cadeau</h3>
+
+    <p>Tentez votre chance et gagnez une récompense.</p>
+
+</div>
+
+<div class="service-card" data-service="Demande de fichier personnalisé">
+
+    <i class="fa-solid fa-file-circle-plus"></i>
+
+    <h3>Demander un fichier</h3>
+
+    <p>Vous ne trouvez pas un fichier ? Faites une demande.</p>
+
+</div>
+
+<div class="service-card" data-service="Nous contacter">
+
+    <i class="fa-solid fa-comments"></i>
+
+    <h3>Contacter JosanovicTech</h3>
+
+    <p>Discuter directement avec notre équipe.</p>
+
+</div>
+
+</div>
+<!-- =====================================
+      INFORMATIONS DU CLIENT
+====================================== -->
+
+<section class="client-info">
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-user"></i>
+
+        <h3>Mon Compte</h3>
+
+        <p>Connecté avec votre compte JosanovicTech.</p>
+
+    </div>
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-award"></i>
+
+        <h3>Statut</h3>
+
+        <p>
+
+            Bronze • Silver • Gold • VIP
+
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-percent"></i>
+
+        <h3>Offres</h3>
+
+        <p>
+
+            Réductions réservées aux membres.
+
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <i class="fa-solid fa-gift"></i>
+
+        <h3>Cadeau du mois</h3>
+
+        <p>
+
+            Vérifiez si un cadeau est disponible.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+      OFFRE DU MOIS
+====================================== -->
+
+<section class="promo">
+
+    <h2>
+
+        🎁 Offre spéciale JosanovicTech
+
+    </h2>
+
+    <p>
+
+        Merci de faire confiance à JosanovicTech Store.
+
+        Nos clients bénéficient régulièrement :
+
+    </p>
+
+    <ul>
+
+        <li>✔ Réductions exclusives</li>
+
+        <li>✔ Cadeaux</li>
+
+        <li>✔ Nouveaux fichiers</li>
+
+        <li>✔ Assistance prioritaire</li>
+
+        <li>✔ Promotions VIP</li>
+
+    </ul>
+
+</section>
+
+
+
+<!-- =====================================
+      BOUTONS FLOTTANTS
+====================================== -->
+
+<div class="floating-buttons">
+
+    <a
+        href="https://wa.me/243847803318"
+        target="_blank"
+        class="whatsapp">
+
+        <i class="fab fa-whatsapp"></i>
+
+    </a>
+
+    <a
+        href="https://t.me/josanovic"
+        target="_blank"
+        class="telegram">
+
+        <i class="fab fa-telegram"></i>
+
+    </a>
+
+    <a
+        href="https://www.youtube.com/@josanovictech12"
+        target="_blank"
+        class="youtube">
+
+        <i class="fab fa-youtube"></i>
+
+    </a>
+
+    <a
+        href="https://www.tiktok.com/"
+        target="_blank"
+        class="tiktok">
+
+        <i class="fab fa-tiktok"></i>
+
+    </a>
+
+</div>
+
+
+
+<!-- =====================================
+      FOOTER
+====================================== -->
+
+<footer>
+
+    <img
+        src="images/logo.png"
+        alt="JosanovicTech Logo"
+        class="footer-logo">
+
+    <h3>
+
+        Merci pour votre confiance ❤️
+
+    </h3>
+
+    <p>
+
+        JosanovicTech Store
+
+    </p>
+
+    <p>
+
+        🌍 https://josanovictech.store
+
+    </p>
+
+    <p>
+
+        📱 WhatsApp : +243 847 803 318
+
+    </p>
+
+    <p>
+
+        © 2026 JosanovicTech Store.
+
+        Tous droits réservés.
+
+    </p>
+
+</footer>
+
+</section>
+
+<!-- Firebase -->
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<!-- Ton JavaScript -->
+  
+<script src="support.js"></script>
+
+</body>
+
+</html>
+          
