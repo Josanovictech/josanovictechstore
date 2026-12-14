@@ -5,101 +5,127 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Découvrez les produits JosanovicTech : fichiers MDM, logiciels GSM, accessoires PC et services de maintenance au meilleur prix.">
   <title>Nos Produits - JosanovicTech Store</title>
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f4f4; margin:0; }
-    header { background:#0d1b2a; color:#fff; text-align:center; padding:20px; }
-    h1 { margin:0; }
-    .grid {
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap:20px;
-      padding:20px;
-    }
-    .card {
-      background:#fff;
-      border-radius:10px;
-      box-shadow:0 2px 8px rgba(0,0,0,0.1);
-      text-align:center;
-      padding:15px;
-      transition: transform 0.2s;
-    }
-    .card:hover { transform: scale(1.03); }
-    .card img { max-width:100%; border-radius:8px; }
-    .prix { font-size:1.2em; margin:10px 0; }
-    .prix del { color:gray; margin-right:8px; }
-    .btn {
-      display:inline-block;
-      padding:10px 18px;
-      background:#f77f00;
-      color:#fff;
-      border-radius:20px;
-      text-decoration:none;
-    }
-    .btn:hover { background:#d35d00; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-  <header>
-    <h1>Nos Produits</h1>
-    <p>Découvrez notre sélection d’ordinateurs au meilleur prix</p>
-  </header>
 
-  <main>
-    <div class="grid">
-      <!-- Produit 1 -->
-      <div class="card">
-       <h3>Microsoft Surface Pro 4</h3>
-        <p class="prix"><del>100$</del> <span style="color:red;">90$</span></p>
-        <a href="produits-data/surface.html" class="btn">Voir détails</a>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Logo JosanovicTech">
+    <span class="wordmark">JosanovicTech</span>
+    <span class="tag">GSM &amp; MDM</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produits.html" class="active">Produits</a></li>
+      <li><a href="mdm.html">Fichiers MDM</a></li>
+      <li><a href="logiciels.html">Logiciels</a></li>
+      <li><a href="accessoires.html">Accessoires</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="reparation.html">Réparation</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="controls">
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <h1>Nos Produits</h1>
+  <p>Ordinateurs reconditionnés et accessoires au meilleur prix</p>
+</section>
+
+<section class="section">
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-body">
+        <h3>Microsoft Surface Pro 4</h3>
+        <p class="prix"><del>100$</del> <strong>90$</strong></p>
+        <a href="produits-data/surface.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
       </div>
+    </div>
 
-      <!-- Produit 2 -->
-      <div class="card">
+    <div class="card">
+      <div class="card-body">
         <h3>Lenovo X250</h3>
-        <p class="prix"><del>85</del> <span style="color:red;">70$</span></p>
-        <a href="produits-data/Lenovo-X250.html" class="btn">Voir détails</a>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+        <p class="prix"><del>85$</del> <strong>70$</strong></p>
+        <a href="produits-data/Lenovo-X250.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
       </div>
-      
-          <!-- Produit 3 -->
-      <div class="card">
+    </div>
+
+    <div class="card">
+      <div class="card-body">
         <h3>Lenovo T440S</h3>
-        <p class="prix"><del>90</del> <span style="color:red;">80$</span></p>
-        <a href="produits-data/Lenovo-T440S.html" class="btn">Voir détails</a>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+        <p class="prix"><del>90$</del> <strong>80$</strong></p>
+        <a href="produits-data/Lenovo-T440S.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
       </div>
+    </div>
 
-
-      <!-- Produit 4 -->
-      <div class="card">
+    <div class="card">
+      <div class="card-body">
         <h3>Lenovo YOGA 11e</h3>
-        <p class="prix"><del>75</del> <span style="color:red;">65$</span></p>
-        <a href="produits-data/Lenovo-YOGA11e.html" class="btn">Voir détails</a>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+        <p class="prix"><del>75$</del> <strong>65$</strong></p>
+        <a href="produits-data/Lenovo-YOGA11e.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
       </div>
-       <!-- Produit 5 -->
-      <div class="card">
-        <h3>Multifunctional Screwdriver</h3>
-        <p class="prix"><del>15</del> <span style="color:red;">10$</span></p>
-        <a href="produits-data/Multifunctional-Screwdriver.html" class="btn">Voir détails</a></h3>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
     </div>
-       <!-- Produit 6 -->
-      <div class="card">
+
+    <div class="card">
+      <div class="card-body">
+        <h3>Tournevis Multifonction</h3>
+        <p class="prix"><del>15$</del> <strong>10$</strong></p>
+        <a href="produits-data/Multifunctional-Screwdriver.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
         <h3>Dell Vostro 3500</h3>
-        <p class="prix"><del>150</del> <span style="color:red;">120$</span></p>
-        <a href="produits-data/Dell-Vostro-3500.html" class="btn">Voir détails</a></h3>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+        <p class="prix"><del>150$</del> <strong>120$</strong></p>
+        <a href="produits-data/Dell-Vostro-3500.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
+      </div>
     </div>
-        <!-- Produit 7 -->
-      <div class="card">
+
+    <div class="card">
+      <div class="card-body">
         <h3>📘 Guide Tech Complet 2026</h3>
-        <p class="prix"><del>5</del> <span style="color:red;">3$</span></p>
-        <a href="produits-data/guide.html" class="btn">Voir détails</a></h3>
-        <a href="paiements.html" class="btn">Acheter maintenant</a>
+        <p class="prix"><del>5$</del> <strong>3$</strong></p>
+        <a href="produits-data/guide.html" class="btn btn-outline">Voir détails</a>
+        <a href="paiements.html" class="btn btn-primary">Acheter</a>
+      </div>
     </div>
-     
+
+  </div>
+</section>
+
+<footer>
+  <p>©2026 JosanovicTech — Tous droits réservés</p>
+</footer>
+
+<div class="float-btns">
+  <a href="https://wa.me/243999160981" aria-label="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+  <a href="https://t.me/josanovic" aria-label="Telegram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+</div>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("light", document.body.classList.contains("light"));
+}
+if(localStorage.getItem("light") === "true"){ document.body.classList.add("light"); }
+</script>
 </body>
 </html>
