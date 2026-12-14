@@ -3,99 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <title>Nos Services - JosanovicTech</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Services de maintenance et réparation d'appareils JosanovicTech : diagnostic, dépannage et assistance technique rapide.">
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f9f9f9;
-    }
-    header {
-      background-color: #0a3d62;
-      color: white;
-      padding: 30px 0;
-      text-align: center;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 32px;
-    }
-    .services-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-      padding: 40px 20px;
-      max-width: 1200px;
-      margin: auto;
-    }
-    .service-card {
-      background: white;
-      padding: 20px;
-      border-radius: 15px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
-    }
-    .service-card:hover {
-      transform: translateY(-5px);
-    }
-    .service-card h2 {
-      color: #0a3d62;
-      font-size: 22px;
-      margin-top: 0;
-    }
-    .service-card p {
-      color: #555;
-      font-size: 15px;
-    }
-    footer {
-      text-align: center;
-      background: #0a3d62;
-      color: white;
-      padding: 20px;
-      margin-top: 40px;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
-<header>
-  <h1>Nos Services</h1>
-  <p>Des solutions technologiques pour tous vos besoins</p>
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Logo JosanovicTech">
+    <span class="wordmark">JosanovicTech</span>
+    <span class="tag">GSM &amp; MDM</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produits.html">Produits</a></li>
+      <li><a href="mdm.html">Fichiers MDM</a></li>
+      <li><a href="logiciels.html">Logiciels</a></li>
+      <li><a href="accessoires.html">Accessoires</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="reparation.html">Réparation</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="controls">
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+  </div>
 </header>
 
-<section class="services-container">
+<section class="page-hero">
+  <h1>Nos Services</h1>
+  <p>Des solutions technologiques pour tous vos besoins</p>
+</section>
 
-  <div class="service-card">
-    <h2>📱 Fichiers MDM & Déblocage</h2>
-    <p>Nous fournissons des fichiers MDM fiables pour contourner les restrictions de sécurité sur de nombreux appareils Android (Samsung, Tecno, Infinix...)</p>
+<section class="section">
+  <div class="grid">
+
+    <div class="card"><div class="card-body">
+      <h3>📱 Fichiers MDM &amp; Déblocage</h3>
+      <p>Fichiers MDM fiables pour contourner les restrictions de sécurité sur de nombreux appareils Android (Samsung, Tecno, Infinix...).</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>🛠️ Logiciels GSM Professionnels</h3>
+      <p>Outils de déblocage, FRP bypass, flash, ADB/Fastboot : tout ce qu'il faut pour les réparateurs mobiles. Compatible Windows 64-bit.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>💻 Accessoires &amp; Composants PC</h3>
+      <p>Disques durs, RAM, claviers, boîtiers, adaptateurs et plus encore pour optimiser vos ordinateurs à petit prix.</p>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>🔧 Maintenance Électronique</h3>
+      <p>Réparation de téléphones, ordinateurs, micro-soudures, changement de composants et diagnostic de panne rapide.</p>
+      <a href="reparation.html" class="btn btn-primary">Commander une réparation</a>
+      <a href="suivi.html" class="btn btn-outline">Suivre ma réparation</a>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h3>📞 Support &amp; Assistance</h3>
+      <p>Support client par WhatsApp, assistance après-vente, conseils personnalisés et aide à distance selon vos besoins.</p>
+    </div></div>
+
   </div>
-
-  <div class="service-card">
-    <h2>🛠️ Logiciels GSM Professionnels</h2>
-    <p>Outils de déblocage, FRP bypass, flash, ADB/Fastboot : tout ce qu’il faut pour les réparateurs mobiles. Compatible avec Windows 64-bit.</p>
-  </div>
-
-  <div class="service-card">
-    <h2>💻 Accessoires & Composants PC</h2>
-    <p>Disques durs, RAM, claviers, boîtiers, adaptateurs et plus encore pour optimiser vos ordinateurs à petit prix.</p>
-  </div>
-
-  <div class="service-card">
-    <h2>🔧 Maintenance Électronique</h2>
-    <p>Réparation de téléphones, ordinateurs, micro-soudures, changement de composants et diagnostic de panne rapide.</p>
-  </div>
-
-  <div class="service-card">
-    <h2>📞 Support & Assistance</h2>
-    <p>Support client par WhatsApp, assistance après-vente, conseils personnalisés et aide à distance selon vos besoins.</p>
-  </div>
-
 </section>
 
 <footer>
-  &copy; 2025 JosanovicTech Store — Tous droits réservés.
+  <p>©2026 JosanovicTech — Tous droits réservés</p>
 </footer>
 
+<div class="float-btns">
+  <a href="https://wa.me/243999160981" aria-label="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+  <a href="https://t.me/josanovic" aria-label="Telegram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+</div>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("light", document.body.classList.contains("light"));
+}
+if(localStorage.getItem("light") === "true"){ document.body.classList.add("light"); }
+</script>
 </body>
 </html>
