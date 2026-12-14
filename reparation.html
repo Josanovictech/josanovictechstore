@@ -121,7 +121,6 @@
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 
 <script>
 function toggleDark(){
@@ -141,7 +140,21 @@ const firebaseConfig = {
 };
 if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
 const db = firebase.firestore();
-const storage = firebase.storage();
+
+// Clé API gratuite imgbb.com (api.imgbb.com) — utilisée pour héberger les photos
+const IMGBB_API_KEY = "9a8c0df695d41db1cdf8b876481f0a31";
+
+async function uploadToImgbb(file){
+  const formData = new FormData();
+  formData.append("image", file);
+  const res = await fetch("https://api.imgbb.com/1/upload?key=" + IMGBB_API_KEY, {
+    method: "POST",
+    body: formData
+  });
+  const data = await res.json();
+  if(!data.success){ throw new Error("Échec de l'envoi de la photo"); }
+  return data.data.url;
+}
 
 document.getElementById("photo").addEventListener("change", function(e){
   const file = e.target.files[0];
@@ -180,9 +193,7 @@ document.getElementById("repairForm").addEventListener("submit", async function(
     let photoURL = null;
 
     if(photoFile){
-      const ref = storage.ref().child("reparations/" + code + "/photo.jpg");
-      await ref.put(photoFile);
-      photoURL = await ref.getDownloadURL();
+      photoURL = await uploadToImgbb(photoFile);
     }
 
     await db.collection("reparations").doc(code).set({
