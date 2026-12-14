@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="JosanovicTech : déblocage MDM et FRP, logiciels GSM, accessoires PC (RAM, SSD, clavier) et maintenance d'appareils. Contact rapide via WhatsApp et Telegram.">
+<title>JosanovicTech – Solutions Digitales & GSM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0a0e17;
+  --bg-soft:#111826;
+  --card:#141d2e;
+  --border:rgba(255,255,255,.08);
+  --text:#e7ecf5;
+  --text-dim:#8893a6;
+  --accent:#ff8a1e;
+  --accent-2:#2fd8e0;
+  --radius:14px;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Inter', Arial, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s, color .3s;
+}
+
+h1,h2,h3,.wordmark{ font-family:'Space Grotesk', 'Inter', sans-serif; }
+
+/* LIGHT MODE (default is dark; .light overrides) */
+body.light{
+  --bg:#f5f7fb;
+  --bg-soft:#ffffff;
+  --card:#ffffff;
+  --border:rgba(10,14,23,.08);
+  --text:#121826;
+  --text-dim:#5b6472;
+}
+
+a{ color:inherit; }
+
+/* TOPBAR */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px 24px;
+  background:var(--bg-soft);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand img{ height:36px; border-radius:8px; }
+
+.brand .wordmark{
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.brand .tag{
+  font-size:10px;
+  font-weight:600;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:2px 8px;
+  margin-left:4px;
+  letter-spacing:.5px;
+}
+
+nav ul{
+  display:flex;
+  gap:4px;
+  list-style:none;
+  padding:0;
+  margin:0;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  color:var(--text-dim);
+  padding:8px 12px;
+  border-radius:8px;
+  transition:.2s;
+  white-space:nowrap;
+}
+
+nav a:hover{ color:var(--text); background:var(--border); }
+
+.controls{ display:flex; align-items:center; gap:6px; }
+
+.icon-btn{
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:8px;
+  padding:7px 11px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.icon-btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:90px 20px 70px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,138,30,.12), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(47,216,224,.10), transparent 40%);
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.5px;
+  color:var(--accent-2);
+  background:rgba(47,216,224,.1);
+  border:1px solid rgba(47,216,224,.3);
+  padding:6px 14px;
+  border-radius:30px;
+  margin-bottom:22px;
+}
+
+.eyebrow .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--accent-2);
+  box-shadow:0 0 8px var(--accent-2);
+}
+
+.hero h1{
+  font-size:clamp(28px, 5vw, 46px);
+  font-weight:700;
+  margin:0 0 16px;
+  line-height:1.15;
+}
+
+.hero p{
+  font-size:17px;
+  color:var(--text-dim);
+  max-width:560px;
+  margin:0 auto 34px;
+}
+
+.btn{
+  display:inline-block;
+  margin:6px;
+  padding:13px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:14px;
+  transition:.2s;
+  border:1px solid transparent;
+}
+
+.btn-primary{ background:var(--accent); color:#1a1205; }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(255,138,30,.35); }
+
+.btn-outline{ border-color:var(--border); color:var(--text); background:transparent; }
+.btn-outline:hover{ border-color:var(--accent-2); color:var(--accent-2); }
+
+/* STATS STRIP */
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+  flex-wrap:wrap;
+  padding:30px 20px 10px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.stat{ text-align:center; }
+.stat b{ display:block; font-size:24px; font-family:'Space Grotesk',sans-serif; color:var(--accent); }
+.stat span{ font-size:12px; color:var(--text-dim); }
+
+/* SECTION HEADER */
+.section{ padding:60px 20px; max-width:1200px; margin:0 auto; }
+.section-head{ text-align:center; margin-bottom:36px; }
+.section-head h2{ font-size:26px; margin:0 0 8px; }
+.section-head p{ color:var(--text-dim); margin:0; font-size:14px; }
+
+/* GRID / CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  text-align:left;
+  transition:.25s;
+}
+
+.card:hover{ transform:translateY(-4px); border-color:var(--accent); }
+
+.card .thumb{ position:relative; height:160px; overflow:hidden; }
+.card img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.card .badge{
+  position:absolute; top:10px; left:10px;
+  background:rgba(10,14,23,.75);
+  color:var(--accent-2);
+  font-size:11px; font-weight:600;
+  padding:4px 9px; border-radius:20px;
+  border:1px solid rgba(47,216,224,.4);
+}
+
+.card-body{ padding:18px; }
+.card h3{ margin:0 0 6px; font-size:17px; }
+.card p{ margin:0 0 16px; color:var(--text-dim); font-size:13.5px; }
+
+.card .btn{ margin:0; padding:9px 16px; font-size:13px; }
+
+/* TESTIMONIALS */
+.avis-box{
+  position:relative;
+  height:70px;
+  max-width:600px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.avis-item{
+  position:absolute;
+  width:100%;
+  opacity:0;
+  transition:opacity .5s;
+  font-size:15.5px;
+  color:var(--text-dim);
+}
+
+.avis-item .stars{ color:var(--accent); letter-spacing:2px; display:block; margin-bottom:6px; }
+.avis-item.active{ opacity:1; }
+
+/* NEWSLETTER */
+.newsletter-box{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:40px 24px;
+  text-align:center;
+  max-width:600px;
+  margin:0 auto;
+}
+
+.newsletter-box h2{ margin:0 0 8px; font-size:22px; }
+.newsletter-box p{ color:var(--text-dim); font-size:14px; margin:0 0 22px; }
+
+#newsForm{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+#newsForm input{
+  flex:1;
+  min-width:200px;
+  padding:12px 14px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text);
+  font-size:14px;
+}
+
+#newsForm input:focus{ outline:none; border-color:var(--accent-2); }
+
+#msg{ margin-top:14px; font-size:13.5px; color:var(--accent-2); min-height:18px; }
+
+/* FOOTER */
+footer{
+  background:var(--bg-soft);
+  border-top:1px solid var(--border);
+  color:var(--text-dim);
+  padding:28px 20px;
+  text-align:center;
+  font-size:13px;
+}
+
+/* FLOAT BUTTONS */
+.float-btns{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:999;
+}
+
+.float-btns a{
+  width:46px; height:46px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+  transition:.2s;
+}
+
+.float-btns a:hover{ transform:scale(1.08); border-color:var(--accent); }
+.float-btns img{ width:22px; height:22px; }
+
+/* MOBILE */
+@media(max-width:860px){
+  nav{ order:3; width:100%; }
+  nav ul{ justify-content:center; padding-top:10px; border-top:1px solid var(--border); margin-top:10px; width:100%; }
+  .topbar{ justify-content:center; text-align:center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Logo JosanovicTech">
+    <span class="wordmark" id="title-short">JosanovicTech</span>
+    <span class="tag">GSM &amp; MDM</span>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html" id="nav1">Accueil</a></li>
+      <li><a href="produits.html" id="nav2">Produits</a></li>
+      <li><a href="mdm.html" id="nav3">Fichiers MDM</a></li>
+      <li><a href="logiciels.html" id="nav4">Logiciels</a></li>
+      <li><a href="accessoires.html" id="nav5">Accessoires</a></li>
+      <li><a href="services.html" id="nav6">Services</a></li>
+      <li><a href="reparation.html">Réparation</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html" id="nav7">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="controls">
+    <button class="icon-btn" onclick="setLang('fr')">FR</button>
+    <button class="icon-btn" onclick="setLang('en')">EN</button>
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow"><span class="dot"></span> Support WhatsApp &amp; Telegram rapide</span>
+  <h1 id="title">Solutions MDM, GSM, Accessoires &amp; Maintenance</h1>
+  <p id="desc">Déblocage, réparation et équipement informatique — une équipe technique réactive, des solutions fiables.</p>
+
+  <a href="reparation.html" class="btn btn-primary" id="btnrep">🔧 Faire une commande de réparation</a>
+  <a href="produits.html" class="btn btn-outline" id="btn1">Explorer les produits</a>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>500+</b><span>Appareils débloqués</span></div>
+  <div class="stat"><b>24/7</b><span>Support WhatsApp</span></div>
+  <div class="stat"><b>5★</b><span>Avis clients</span></div>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <h2 id="cat">Nos Catégories</h2>
+    <p>Tout ce qu'il faut pour vos appareils, au même endroit</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="thumb">
+        <span class="badge">MDM</span>
+        <img src="https://i.ibb.co/8gcDZbBm/Tecno-Spark-Go-2024-BG6-MDM-Payjoy-Lock-Remove-Solution-Service-scaled.webp" alt="Déblocage MDM pour smartphone Tecno Spark Go 2024">
+      </div>
+      <div class="card-body">
+        <h3 id="c1">Fichiers MDM</h3>
+        <p id="c1d">Solutions de contournement par marque et modèle</p>
+        <a href="mdm.html" class="btn btn-outline">Voir</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <span class="badge">GSM</span>
+        <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Outils logiciels de déblocage GSM">
+      </div>
+      <div class="card-body">
+        <h3 id="c2">Logiciels GSM</h3>
+        <p id="c2d">Outils de déblocage et de flash pour smartphones</p>
+        <a href="logiciels.html" class="btn btn-outline">Voir</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <span class="badge">PC</span>
+        <img src="https://i.ibb.co/f5FP4gH/realistic-computer-equipment-3d-curved-600nw-2342209821.webp" alt="Accessoires PC : RAM, SSD et clavier">
+      </div>
+      <div class="card-body">
+        <h3 id="c3">Accessoires PC</h3>
+        <p id="c3d">RAM, SSD, claviers et périphériques</p>
+        <a href="accessoires.html" class="btn btn-outline">Explorer</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="thumb">
+        <span class="badge">SAV</span>
+        <img src="https://i.ibb.co/5gWShq2M/f85f2d5c6c-50184523-maintenance-informatique-ordinateur.jpg" alt="Technicien en maintenance d'ordinateur">
+      </div>
+      <div class="card-body">
+        <h3 id="c4">Maintenance</h3>
+        <p id="c4d">Diagnostic et réparation de vos appareils</p>
+        <a href="services.html" class="btn btn-outline">Voir</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="section-head">
+    <h2 id="avis-title">⭐ Avis clients ⭐</h2>
+  </div>
+
+  <div class="avis-box">
+    <div class="avis-item active"><span class="stars">★★★★★</span>"Service très rapide 🔥" — Junior</div>
+    <div class="avis-item"><span class="stars">★★★★★</span>"Très fiable et pro" — Patrick</div>
+    <div class="avis-item"><span class="stars">★★★★★</span>"Support WhatsApp rapide" — Kevin</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="newsletter-box">
+    <h2 id="news-title">Abonnez-vous à notre newsletter</h2>
+    <p>Recevez nos offres et nouveaux fichiers MDM en priorité</p>
+
+    <form id="newsForm">
+      <input type="email" id="email" placeholder="votre email" required>
+      <button class="btn btn-primary" type="submit">S'abonner</button>
+    </form>
+
+    <p id="msg"></p>
+  </div>
+</section>
+
+<footer>
+  <p id="foot">©2026 JosanovicTech — Tous droits réservés</p>
+</footer>
+
+<!-- FLOAT -->
+<div class="float-btns">
+  <a href="https://wa.me/243999160981" aria-label="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+  <a href="https://t.me/josanovic" aria-label="Telegram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+  <a href="https://youtube.com/@josanovictech12" aria-label="YouTube"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+  <a href="https://www.tiktok.com/" aria-label="TikTok"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046126.png" alt="TikTok"></a>
+</div>
+
+<script>
+
+// 🌍 TRANSLATION
+function setLang(lang){
+  localStorage.setItem("lang", lang);
+
+  nav1.innerText = (lang==="en") ? "Home" : "Accueil";
+  nav2.innerText = (lang==="en") ? "Products" : "Produits";
+  nav3.innerText = (lang==="en") ? "MDM Files" : "Fichiers MDM";
+  nav4.innerText = (lang==="en") ? "Software" : "Logiciels";
+  nav5.innerText = (lang==="en") ? "Accessories" : "Accessoires";
+  nav6.innerText = (lang==="en") ? "Services" : "Services";
+  nav7.innerText = (lang==="en") ? "Contact" : "Contact";
+
+  title.innerText = (lang==="en")
+    ? "MDM, GSM, Accessories & Maintenance Solutions"
+    : "Solutions MDM, GSM, Accessoires & Maintenance";
+
+  desc.innerText = (lang==="en")
+    ? "Unlocking, repair and IT equipment — a responsive technical team, reliable solutions."
+    : "Déblocage, réparation et équipement informatique — une équipe technique réactive, des solutions fiables.";
+
+  btn1.innerText = (lang==="en") ? "Explore products" : "Explorer les produits";
+  btnrep.innerText = (lang==="en") ? "🔧 Request a repair" : "🔧 Faire une commande de réparation";
+
+  cat.innerText = (lang==="en") ? "Categories" : "Nos Catégories";
+
+  c1.innerText = (lang==="en") ? "MDM Files" : "Fichiers MDM";
+  c1d.innerText = (lang==="en") ? "Bypass solutions by brand and model" : "Solutions de contournement par marque et modèle";
+
+  c2.innerText = (lang==="en") ? "GSM Software" : "Logiciels GSM";
+  c2d.innerText = (lang==="en") ? "Unlock and flash tools for smartphones" : "Outils de déblocage et de flash pour smartphones";
+
+  c3.innerText = (lang==="en") ? "PC Accessories" : "Accessoires PC";
+  c3d.innerText = (lang==="en") ? "RAM, SSD, keyboards and peripherals" : "RAM, SSD, claviers et périphériques";
+
+  c4.innerText = (lang==="en") ? "Maintenance" : "Maintenance";
+  c4d.innerText = (lang==="en") ? "Diagnostics and device repair" : "Diagnostic et réparation de vos appareils";
+
+  document.getElementById("avis-title").innerText =
+    (lang==="en") ? "⭐ Customer Reviews ⭐" : "⭐ Avis clients ⭐";
+
+  document.getElementById("news-title").innerText =
+    (lang==="en") ? "Subscribe to our newsletter" : "Abonnez-vous à notre newsletter";
+
+  foot.innerText = (lang==="en")
+    ? "©2026 JosanovicTech — All rights reserved"
+    : "©2026 JosanovicTech — Tous droits réservés";
+}
+
+// 🌙 DARK / LIGHT MODE
+function toggleDark(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("light", document.body.classList.contains("light"));
+}
+
+// LOAD SAVED PREFERENCES
+setLang(localStorage.getItem("lang") || "fr");
+
+if(localStorage.getItem("light") === "true"){
+  document.body.classList.add("light");
+}
+
+// TESTIMONIAL CAROUSEL
+let avisIndex = 0;
+
+function showAvis(){
+  const avis = document.querySelectorAll(".avis-item");
+  avis.forEach(a => a.classList.remove("active"));
+  avisIndex = (avisIndex + 1) % avis.length;
+  avis[avisIndex].classList.add("active");
+}
+
+setInterval(showAvis, 3500);
+
+// NEWSLETTER FORM
+document.getElementById("newsForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let email = document.getElementById("email").value;
+
+  let list = JSON.parse(localStorage.getItem("emails") || "[]");
+  list.push(email);
+  localStorage.setItem("emails", JSON.stringify(list));
+
+  document.getElementById("msg").innerText = "✅ Merci pour votre abonnement !";
+
+  this.reset();
+});
+
+</script>
+</body>
+</html>
