@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Commandez une réparation chez JosanovicTech : indiquez le modèle, la panne et une photo de votre appareil, recevez un code de suivi.">
+<title>Commander une réparation - JosanovicTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .wrap{ max-width:620px; margin:0 auto; padding:0 20px; }
+  .box{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:28px;
+  }
+  .box label{ display:block; margin-top:16px; font-weight:600; font-size:13.5px; }
+  .box input, .box textarea{
+    width:100%; padding:11px 12px; margin-top:6px; border-radius:9px;
+    border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:14px; font-family:inherit;
+  }
+  .box input:focus, .box textarea:focus{ outline:none; border-color:var(--accent-2); }
+  .box textarea{ resize:vertical; min-height:100px; }
+  .file-row{
+    margin-top:6px; border:1px dashed var(--border); border-radius:9px; padding:14px; text-align:center;
+  }
+  #preview{ max-width:100%; max-height:160px; border-radius:9px; margin-top:10px; display:none; }
+  #submitBtn{ width:100%; margin-top:22px; padding:13px; font-size:14.5px; }
+  #submitBtn[disabled]{ opacity:.6; cursor:not-allowed; }
+
+  .confirm{ display:none; text-align:center; }
+  .confirm .code{
+    font-family:'Space Grotesk',monospace; font-size:28px; font-weight:700; color:var(--accent);
+    background:var(--bg); border:1px dashed var(--accent); border-radius:12px; padding:16px; margin:18px 0;
+    letter-spacing:2px;
+  }
+  .confirm p{ color:var(--text-dim); font-size:14px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Logo JosanovicTech">
+    <span class="wordmark">JosanovicTech</span>
+    <span class="tag">GSM &amp; MDM</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="produits.html">Produits</a></li>
+      <li><a href="mdm.html">Fichiers MDM</a></li>
+      <li><a href="logiciels.html">Logiciels</a></li>
+      <li><a href="accessoires.html">Accessoires</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="reparation.html" class="active">Réparation</a></li>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="controls">
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <h1>Commander une réparation</h1>
+  <p>Décrivez votre appareil, nous revenons vers vous avec le prix et la marche à suivre</p>
+</section>
+
+<section class="section">
+  <div class="wrap">
+
+    <div class="box" id="formBox">
+      <form id="repairForm">
+        <label for="nom">Votre nom</label>
+        <input type="text" id="nom" placeholder="Ex: Junior Mbala" required>
+
+        <label for="tel">Numéro WhatsApp</label>
+        <input type="text" id="tel" placeholder="Ex: 243999160981" required>
+
+        <label for="modele">Modèle du téléphone</label>
+        <input type="text" id="modele" placeholder="Ex: Samsung A12, iPhone 11..." required>
+
+        <label for="panne">Description de la panne</label>
+        <textarea id="panne" placeholder="Ex: écran cassé, ne s'allume plus, batterie qui chauffe..." required></textarea>
+
+        <label>Photo du téléphone (optionnel)</label>
+        <div class="file-row">
+          <input type="file" id="photo" accept="image/*">
+          <img id="preview" alt="Aperçu de la photo">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Passer la commande</button>
+        <p id="formMsg" style="color:#e55; font-size:13px; margin-top:10px;"></p>
+      </form>
+    </div>
+
+    <div class="box confirm" id="confirmBox">
+      <h2 style="margin-top:0;">✅ Commande envoyée</h2>
+      <p>Conservez précieusement ce code : il vous permettra de suivre l'évolution de votre réparation.</p>
+      <div class="code" id="codeDisplay"></div>
+      <a href="suivi.html" class="btn btn-primary">Suivre ma réparation</a>
+      <a href="index.html" class="btn btn-outline">Retour à l'accueil</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>©2026 JosanovicTech — Tous droits réservés</p>
+</footer>
+
+<div class="float-btns">
+  <a href="https://wa.me/243999160981" aria-label="WhatsApp"><img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"></a>
+  <a href="https://t.me/josanovic" aria-label="Telegram"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"></a>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("light", document.body.classList.contains("light"));
+}
+if(localStorage.getItem("light") === "true"){ document.body.classList.add("light"); }
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU7IL6Wm2F89ZK5qbmGIMtutQhBA4VtUo",
+  authDomain: "josanovictechauth.firebaseapp.com",
+  projectId: "josanovictechauth",
+  storageBucket: "josanovictechauth.firebasestorage.app",
+  messagingSenderId: "407987063355",
+  appId: "1:407987063355:web:115181e31708f4ac766a1e",
+  measurementId: "G-GL2MK479MS"
+};
+if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+document.getElementById("photo").addEventListener("change", function(e){
+  const file = e.target.files[0];
+  const preview = document.getElementById("preview");
+  if(file){
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+});
+
+function genCode(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let code = "RP-";
+  for(let i=0;i<6;i++){ code += chars[Math.floor(Math.random()*chars.length)]; }
+  return code;
+}
+
+document.getElementById("repairForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  const submitBtn = document.getElementById("submitBtn");
+  const msg = document.getElementById("formMsg");
+  msg.innerText = "";
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Envoi en cours...";
+
+  const nom = document.getElementById("nom").value.trim();
+  const tel = document.getElementById("tel").value.trim();
+  const modele = document.getElementById("modele").value.trim();
+  const panne = document.getElementById("panne").value.trim();
+  const photoFile = document.getElementById("photo").files[0];
+
+  const code = genCode();
+
+  try{
+    let photoURL = null;
+
+    if(photoFile){
+      const ref = storage.ref().child("reparations/" + code + "/photo.jpg");
+      await ref.put(photoFile);
+      photoURL = await ref.getDownloadURL();
+    }
+
+    await db.collection("reparations").doc(code).set({
+      clientNom: nom,
+      clientTel: tel,
+      modele: modele,
+      panne: panne,
+      photoURL: photoURL,
+      status: "Reçu",
+      prix: null,
+      note: "",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("confirmBox").style.display = "block";
+    document.getElementById("codeDisplay").innerText = code;
+
+  }catch(err){
+    console.error(err);
+    msg.innerText = "Erreur lors de l'envoi : " + err.message;
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Passer la commande";
+  }
+});
+</script>
+</body>
+</html>

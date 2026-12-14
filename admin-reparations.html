@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin Réparations - JosanovicTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .login-box{
+    max-width:380px; margin:90px auto; background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:30px; text-align:center;
+  }
+  .login-box input{
+    width:100%; padding:11px; margin-top:10px; border-radius:9px;
+    border:1px solid var(--border); background:var(--bg); color:var(--text);
+  }
+  #dash{ display:none; max-width:1200px; margin:0 auto; padding:30px 20px 60px; }
+  .topline{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:10px; }
+  .orders{ display:flex; flex-direction:column; gap:14px; }
+
+  .order-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:18px;
+    display:grid; grid-template-columns:100px 1fr; gap:16px;
+  }
+  .order-card img{ width:100px; height:100px; object-fit:cover; border-radius:10px; }
+  .no-photo{ width:100px; height:100px; border-radius:10px; background:var(--bg); display:flex; align-items:center; justify-content:center; color:var(--text-dim); font-size:11px; text-align:center; }
+
+  .order-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .order-head h3{ margin:0; font-size:16px; }
+  .order-head small{ color:var(--text-dim); }
+
+  .order-meta{ font-size:13.5px; color:var(--text-dim); margin:6px 0 12px; }
+  .order-controls{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .order-controls select, .order-controls input{
+    padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:13px;
+  }
+  .order-controls textarea{
+    width:100%; margin-top:8px; padding:9px; border-radius:8px; border:1px solid var(--border);
+    background:var(--bg); color:var(--text); font-family:inherit; font-size:13px; min-height:50px;
+  }
+  .save-btn{ padding:8px 16px; font-size:13px; }
+  .code-tag{
+    font-family:'Space Grotesk',monospace; background:var(--bg); border:1px solid var(--border);
+    padding:3px 9px; border-radius:6px; font-size:12px; color:var(--accent);
+  }
+
+  @media(max-width:600px){ .order-card{ grid-template-columns:1fr; } .order-card img, .no-photo{ width:100%; height:160px; } }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.ibb.co/8nrgZCbk/jjjj.png" alt="Logo JosanovicTech">
+    <span class="wordmark">JosanovicTech</span>
+    <span class="tag">ADMIN</span>
+  </div>
+  <div class="controls">
+    <a href="index.html" class="icon-btn">⬅ Site</a>
+    <button class="icon-btn" onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<section id="loginBox" class="login-box">
+  <h2 style="margin-top:0;">🔒 Connexion Admin</h2>
+  <input type="email" id="email" placeholder="Votre email">
+  <input type="password" id="password" placeholder="Votre mot de passe">
+  <button class="btn btn-primary" style="width:100%;margin-top:14px;" id="loginBtn">Se connecter</button>
+  <p id="loginMsg" style="color:#e55;font-size:13px;margin-top:10px;"></p>
+</section>
+
+<section id="dash">
+  <div class="topline">
+    <h1 style="margin:0;font-size:22px;">Commandes de réparation</h1>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="filterStatus" class="icon-btn" style="cursor:pointer;">
+        <option value="">Tous les statuts</option>
+        <option>Reçu</option>
+        <option>En diagnostic</option>
+        <option>En réparation</option>
+        <option>Prêt</option>
+        <option>Récupéré</option>
+      </select>
+      <button class="icon-btn" id="logoutBtn">Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="orders" id="orders">
+    <p style="color:var(--text-dim);">Chargement des commandes...</p>
+  </div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("light", document.body.classList.contains("light"));
+}
+if(localStorage.getItem("light") === "true"){ document.body.classList.add("light"); }
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBU7IL6Wm2F89ZK5qbmGIMtutQhBA4VtUo",
+  authDomain: "josanovictechauth.firebaseapp.com",
+  projectId: "josanovictechauth",
+  storageBucket: "josanovictechauth.firebasestorage.app",
+  messagingSenderId: "407987063355",
+  appId: "1:407987063355:web:115181e31708f4ac766a1e",
+  measurementId: "G-GL2MK479MS"
+};
+if(!firebase.apps.length){ firebase.initializeApp(firebaseConfig); }
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+document.getElementById("loginBtn").onclick = function(){
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+  auth.signInWithEmailAndPassword(email, password)
+    .catch(err => { document.getElementById("loginMsg").innerText = err.message; });
+};
+
+document.getElementById("logoutBtn").onclick = () => auth.signOut();
+
+let allOrders = [];
+
+auth.onAuthStateChanged(function(user){
+  if(user){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("dash").style.display = "block";
+    loadOrders();
+  }else{
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("dash").style.display = "none";
+  }
+});
+
+async function loadOrders(){
+  const container = document.getElementById("orders");
+  container.innerHTML = "<p style='color:var(--text-dim);'>Chargement des commandes...</p>";
+
+  const snap = await db.collection("reparations").orderBy("createdAt", "desc").get();
+  allOrders = [];
+  snap.forEach(doc => allOrders.push({ id: doc.id, ...doc.data() }));
+  renderOrders();
+}
+
+document.getElementById("filterStatus").addEventListener("change", renderOrders);
+
+function renderOrders(){
+  const container = document.getElementById("orders");
+  const filter = document.getElementById("filterStatus").value;
+  const list = filter ? allOrders.filter(o => o.status === filter) : allOrders;
+
+  if(list.length === 0){
+    container.innerHTML = "<p style='color:var(--text-dim);'>Aucune commande pour le moment.</p>";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  list.forEach(o => {
+    const date = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString("fr-FR") : "";
+
+    const card = document.createElement("div");
+    card.className = "order-card";
+    card.innerHTML = `
+      ${o.photoURL ? `<img src="${o.photoURL}" alt="Photo envoyée par le client">` : `<div class="no-photo">Pas de photo</div>`}
+      <div>
+        <div class="order-head">
+          <h3>${o.modele || "Modèle inconnu"} <span class="code-tag">${o.id}</span></h3>
+          <small>${date}</small>
+        </div>
+        <div class="order-meta">
+          👤 ${o.clientNom || "-"} · 📱 <a href="https://wa.me/${(o.clientTel||"").replace(/\D/g,"")}" target="_blank">${o.clientTel || "-"}</a><br>
+          🛠️ ${o.panne || "-"}
+        </div>
+        <div class="order-controls">
+          <select id="status-${o.id}">
+            ${["Reçu","En diagnostic","En réparation","Prêt","Récupéré"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+          <input type="text" id="prix-${o.id}" placeholder="Prix (ex: 25$)" value="${o.prix||""}">
+          <button class="btn btn-primary save-btn" onclick="saveOrder('${o.id}')">Enregistrer</button>
+        </div>
+        <textarea id="note-${o.id}" placeholder="Message pour le client (visible dans le suivi)">${o.note||""}</textarea>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+async function saveOrder(id){
+  const status = document.getElementById("status-"+id).value;
+  const prix = document.getElementById("prix-"+id).value.trim();
+  const note = document.getElementById("note-"+id).value.trim();
+
+  await db.collection("reparations").doc(id).update({ status, prix, note });
+
+  const idx = allOrders.findIndex(o=>o.id===id);
+  if(idx>-1){ allOrders[idx].status = status; allOrders[idx].prix = prix; allOrders[idx].note = note; }
+
+  alert("Commande " + id + " mise à jour ✅");
+}
+</script>
+</body>
+</html>
